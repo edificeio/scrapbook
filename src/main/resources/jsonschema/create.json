@@ -17,6 +17,9 @@
 		},
 		"trashed": {
 			"type": "number"
+		},
+		"folder": {
+			"type": "number"
 		}
 	},
 	"required": [

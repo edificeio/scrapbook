@@ -127,9 +127,6 @@ export const scrapbookEditorImageLayerDirective = ng.directive('scrapbookEditorI
                     const response = await workspaceService.fetchDocuments({filter:"all", id});
                     const image = await response[0];
 
-                    console.log(response);
-                    console.log(image);
-
                     if (response.length == 0) {
                         notify.error('scrapbook.error.right');
                         console.warn("[imageEditor] could not found document for id: ", id);

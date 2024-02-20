@@ -250,37 +250,18 @@ export function FolderDelegate($scope: FolderControllerScope, $rootScope) {
   $scope.saveInfos = async function (oldScrap) {
     const json = oldScrap.toJSON();
     const original = Folders.root.findRessource(json._id) || new ScrapBook();
-    const isNew = !original._id;
     const _scrapbook = original.fromOldModel(json);
+
     if (!_scrapbook.title) {
       notify.error("scrapbook.title.missing");
       return;
     }
+
     await _scrapbook.save();
 
     setTimeout(() => {
       window.open("/scrapbook?view=home", "_self");
     }, 1000);
-
-    //change view after reset guard
-    /* setTimeout(async () => {
-      if (isNew && $scope.currentFolder && $scope.currentFolder._id) {
-        await _scrapbook.moveTo($scope.currentFolder as Folder);
-      }
-      notify.info("scrapbook.saved");
-      $scope.openView("library/library", "main");
-      $scope.openView("library/icons-list", "list");
-      if ($scope.currentFolder) {
-        await $scope.currentFolder.sync();
-        $scope.currentFolder.deselectAll();
-      }
-      if (isNew) {
-        Filters.mine = true; //enable filter to see the new scrapbook
-        $scope.currentFolder.ressources.refreshFilters();
-      }
-      window.location.hash = "";
-      $scope.safeApply();
-    }); */
   };
 
   $scope.closeInfos = function () {

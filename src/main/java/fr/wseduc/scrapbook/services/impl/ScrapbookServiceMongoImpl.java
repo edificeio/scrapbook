@@ -101,8 +101,11 @@ public class ScrapbookServiceMongoImpl extends MongoDbCrudService implements Scr
 				.put("userId", user.getUserId())
 				.put("displayName", user.getUsername())
 				.put("login", user.getLogin()));
+		// get and remove folder field
+		final Optional<Number> folderId = Optional.ofNullable(data.getNumber("folder"));
+		data.remove("folder");
 		scrapbookPlugin.setIngestJobStateAndVersion(validJsonObject, IngestJobState.TO_BE_SENT, version);
-		scrapbookPlugin.create(user, validJsonObject, false)
+		scrapbookPlugin.create(user, validJsonObject, false, folderId)
 				.onSuccess((result) -> {
 					handler.handle(new Either.Right<>(data.put("_id", result)));
 				})
