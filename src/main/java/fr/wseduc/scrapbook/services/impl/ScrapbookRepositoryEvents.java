@@ -20,9 +20,9 @@ import static fr.wseduc.mongodb.MongoDb.isOk;
 import static fr.wseduc.mongodb.MongoDb.toErrorStr;
 
 public class ScrapbookRepositoryEvents extends MongoDbRepositoryEvents {
-
+    static final String MANAGER_RIGHT = "fr-wseduc-scrapbook-controllers-ScrapbookController|deleteScrapbook";
     public ScrapbookRepositoryEvents(Vertx vertx) {
-        super(vertx);
+        super(vertx, MANAGER_RIGHT,null,null);
     }
 
     @Override
