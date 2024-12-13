@@ -7,7 +7,7 @@
     <link rel="icon" id="favicon" href="" />
     <link
       rel="stylesheet"
-      href="/assets/themes/edifice-bootstrap/index.css?v=@@VERSION"
+      href="/assets/js/ode-explorer/style.css?v=@@VERSION"
     />
     <script
       type="module"
@@ -21,111 +21,111 @@
     <!-- SET INITIALISATION CONFIG -->
     <script>
       var WORFLOW_ACCESS =
-        "fr.wseduc.scrapbook.controllers.ScrapbookController|view";
+        'fr.wseduc.scrapbook.controllers.ScrapbookController|view';
       var WORKFLOW_CREATE =
-        "fr.wseduc.scrapbook.controllers.ScrapbookController|createScrapbook";
+        'fr.wseduc.scrapbook.controllers.ScrapbookController|createScrapbook';
       var WORKFLOW_PUBLISH =
-        "fr.wseduc.scrapbook.controllers.ScrapbookController|publish";
+        'fr.wseduc.scrapbook.controllers.ScrapbookController|publish';
       var WORKFLOW_PRINT =
-        "fr.wseduc.scrapbook.controllers.ScrapbookController|print";
+        'fr.wseduc.scrapbook.controllers.ScrapbookController|print';
       var WORKFLOW_EXPORT_HTML =
-        "fr.wseduc.scrapbook.controllers.ScrapbookController|exportHtml";
+        'fr.wseduc.scrapbook.controllers.ScrapbookController|exportHtml';
       ///////////
       var explorerConfig = {
-        app: "scrapbook",
-        types: ["scrapbook"],
+        app: 'scrapbook',
+        types: ['scrapbook'],
         filters: [
-          { id: "owner", defaultValue: true },
-          { id: "public", defaultValue: false },
-          { id: "shared", defaultValue: true },
+          { id: 'owner', defaultValue: true },
+          { id: 'public', defaultValue: false },
+          { id: 'shared', defaultValue: true },
         ],
         orders: [
-          { id: "name", defaultValue: "asc", i18n: "explorer.sorts.name" },
-          { id: "updatedAt", i18n: "explorer.sorts.updatedat" },
+          { id: 'name', defaultValue: 'asc', i18n: 'explorer.sorts.name' },
+          { id: 'updatedAt', i18n: 'explorer.sorts.updatedat' },
         ],
         actions: [
           {
-            id: "open",
+            id: 'open',
             workflow: WORFLOW_ACCESS,
-            target: "actionbar",
-            right: "read",
+            target: 'actionbar',
+            right: 'read',
           },
           {
-            id: "share",
+            id: 'share',
             workflow: WORFLOW_ACCESS,
-            target: "actionbar",
-            right: "manager",
+            target: 'actionbar',
+            right: 'manager',
           },
           {
-            id: "edit",
+            id: 'edit',
             workflow: WORFLOW_ACCESS,
-            target: "actionbar",
-            right: "manager",
+            target: 'actionbar',
+            right: 'manager',
           },
           {
-            id: "create",
+            id: 'create',
             workflow: WORKFLOW_CREATE,
-            target: "tree",
+            target: 'tree',
           },
           {
-            id: "copy",
+            id: 'copy',
             workflow: WORFLOW_ACCESS,
-            target: "actionbar",
-            right: "read",
+            target: 'actionbar',
+            right: 'read',
           },
           {
-            id: "move",
+            id: 'move',
             workflow: WORFLOW_ACCESS,
-            target: "actionbar",
-            right: "read",
+            target: 'actionbar',
+            right: 'read',
           },
           {
-            id: "publish",
+            id: 'publish',
             workflow: WORKFLOW_PUBLISH,
-            target: "actionbar",
-            right: "creator",
+            target: 'actionbar',
+            right: 'creator',
           },
           {
-            id: "export",
+            id: 'export',
             workflow: WORKFLOW_EXPORT_HTML,
-            target: "actionbar",
-            right: "read",
+            target: 'actionbar',
+            right: 'read',
           },
           {
-            id: "print",
+            id: 'print',
             workflow: WORKFLOW_PRINT,
-            target: "actionbar",
-            right: "read",
+            target: 'actionbar',
+            right: 'read',
           },
           {
-            id: "delete",
+            id: 'delete',
             workflow: WORFLOW_ACCESS,
-            target: "actionbar",
-            right: "read",
+            target: 'actionbar',
+            right: 'read',
           },
         ],
         trashActions: [
           {
-            id: "restore",
+            id: 'restore',
             available: true,
-            target: "actionbar",
-            workflow: "",
-            right: "manager",
+            target: 'actionbar',
+            workflow: '',
+            right: 'manager',
           },
           {
-            id: "delete",
+            id: 'delete',
             available: true,
-            target: "actionbar",
-            workflow: "",
-            right: "manager",
+            target: 'actionbar',
+            workflow: '',
+            right: 'manager',
           },
         ],
       };
       ////
-      var rootElement = document.querySelector("[data-explorer-config]");
+      var rootElement = document.querySelector('[data-explorer-config]');
       rootElement.setAttribute(
-        "data-explorer-config",
-        JSON.stringify(explorerConfig)
+        'data-explorer-config',
+        JSON.stringify(explorerConfig),
       );
     </script>
   </body>
