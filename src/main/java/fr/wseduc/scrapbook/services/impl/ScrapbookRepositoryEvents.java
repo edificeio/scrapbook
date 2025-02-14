@@ -11,6 +11,7 @@ import org.bson.conversions.Bson;
 import org.entcore.common.folders.impl.DocumentHelper;
 import org.entcore.common.mongodb.MongoDbConf;
 import org.entcore.common.service.impl.MongoDbRepositoryEvents;
+import org.entcore.common.utils.DateUtils;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -310,6 +311,7 @@ public class ScrapbookRepositoryEvents extends MongoDbRepositoryEvents {
         final Promise<Integer> scrapbookUpdatePromise = Promise.promise();
 
         if (allPagesToSave.size() > 0) {
+            DateUtils.reformatDateForMongoDB(allPagesToSave);
             mongo.insert(Scrapbook.SCRAPBOOK_PAGE_COLLECTION, allPagesToSave, event -> {
                 if(isOk(event.body())) {
                     pagesSavePromise.complete(allPagesToSave.size());
