@@ -12,7 +12,7 @@
 
     <groupId>fr.wseduc</groupId>
     <artifactId>scrap-book</artifactId>
-    <version>4.1-SNAPSHOT</version>
+    <version>4.1-develop-pedago-SNAPSHOT</version>
 
     <scm>
         <connection>scm:git:https://github.com/edificeio/scrapbook.git</connection>
@@ -32,7 +32,7 @@
         <entCoreVersion>6.8-SNAPSHOT</entCoreVersion>
         <explorer.version>2.2-SNAPSHOT</explorer.version>
         <mongo.version>4.8.1</mongo.version>
-        <mongodb-helper.version>3.0-SNAPSHOT</mongodb-helper.version>
+        <mongodb-helper.version>3.0-develop-pedago-SNAPSHOT</mongodb-helper.version>
     </properties>
 
     <dependencies>
