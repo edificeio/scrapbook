@@ -1,6 +1,6 @@
 {
   "name": "scrapbook",
-  "version": "4.1.13-dev.0",
+  "version": "4.1.13-evelop-pedago.0",
   "description": "This application allows users to create websites.",
   "main": "gulpfile.js",
   "dependencies": {

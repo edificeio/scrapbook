@@ -29,8 +29,8 @@
     </repositories>
 
     <properties>
-        <entCoreVersion>6.8-SNAPSHOT</entCoreVersion>
-        <explorer.version>2.2-SNAPSHOT</explorer.version>
+        <entCoreVersion>6.8-develop-pedago-SNAPSHOT</entCoreVersion>
+        <explorer.version>2.2-develop-pedago-SNAPSHOT</explorer.version>
         <mongo.version>4.8.1</mongo.version>
         <mongodb-helper.version>3.0-develop-pedago-SNAPSHOT</mongodb-helper.version>
     </properties>
