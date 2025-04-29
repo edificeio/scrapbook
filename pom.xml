@@ -12,7 +12,7 @@
 
     <groupId>fr.wseduc</groupId>
     <artifactId>scrap-book</artifactId>
-    <version>4.1.9</version>
+    <version>4.1-SNAPSHOT</version>
 
     <scm>
         <connection>scm:git:https://github.com/edificeio/scrapbook.git</connection>
@@ -29,10 +29,10 @@
     </repositories>
 
     <properties>
-        <entCoreVersion>6.6.2</entCoreVersion>
-        <explorer.version>2.2.4</explorer.version>
+        <entCoreVersion>6.6-SNAPSHOT</entCoreVersion>
+        <explorer.version>2.2-SNAPSHOT</explorer.version>
         <mongo.version>4.8.1</mongo.version>
-        <mongodb-helper.version>3.0.2</mongodb-helper.version>
+        <mongodb-helper.version>3.0-SNAPSHOT</mongodb-helper.version>
     </properties>
 
     <dependencies>
