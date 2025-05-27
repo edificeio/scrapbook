@@ -1,8 +1,8 @@
 {
-    "scrapbook": "Cahier multimédia",
-    "scrapbook.share": "Partage d'un cahier multimédia",
-    "scrapbook.modified": "Modification d'un cahier multimédia",
-    "timeline.scrapbook.shared": "a partagé avec vous le cahier multimédia",
-    "timeline.scrapbook.modified1": "Le cahier multimédia",
-    "timeline.scrapbook.modified2": "a été modifié"
+  "scrapbook": "Cahier multimédia",
+  "scrapbook.modified": "Modification d'un cahier multimédia",
+  "scrapbook.share": "Partage d'un cahier multimédia",
+  "timeline.scrapbook.modified1": "Le cahier multimédia",
+  "timeline.scrapbook.modified2": "a été modifié",
+  "timeline.scrapbook.shared": "a partagé avec vous le cahier multimédia"
 }
