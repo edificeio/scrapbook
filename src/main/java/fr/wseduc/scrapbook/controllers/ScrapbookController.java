@@ -77,10 +77,8 @@ public class ScrapbookController extends MongoDbControllerHelper {
 	public void init(Vertx vertx, JsonObject config, RouteMatcher rm,
 					 Map<String, fr.wseduc.webutils.security.SecuredAction> securedActions) {
 		super.init(vertx, config, rm, securedActions);
-		final Map<String, List<String>> groupedActions = new HashMap<>();
-		groupedActions.put("manager", loadManagerActions(securedActions.values()));
 		final ScrapbookExplorerPlugin plugin = scrapbookService.getPlugin();
-		this.shareService = plugin.createShareService(groupedActions);
+		this.shareService = plugin.createShareService(ScrapbookService.getGroupedActions(securedActions.values()));
 	}
 
 	//BASIC VIEWS
@@ -778,19 +776,6 @@ public class ScrapbookController extends MongoDbControllerHelper {
 				renderError(request);
 			}
 		}
-	}
-
-	private List<String> loadManagerActions(Collection<fr.wseduc.webutils.security.SecuredAction> actions) {
-		List<String> managerActions = new ArrayList<>();
-		if (actions != null) {
-			for (fr.wseduc.webutils.security.SecuredAction a : actions) {
-				if (a.getName() != null && "RESOURCE".equals(a.getType())
-						&& ScrapbookController.manage_ressource.equals(a.getDisplayName())) {
-					managerActions.add(a.getName().replaceAll("\\.", "-"));
-				}
-			}
-		}
-		return managerActions;
 	}
 
 }
