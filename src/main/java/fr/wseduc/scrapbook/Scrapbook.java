@@ -8,6 +8,7 @@ import fr.wseduc.scrapbook.explorer.ScrapbookExplorerPlugin;
 import fr.wseduc.scrapbook.explorer.PagesExplorerPlugin;
 import fr.wseduc.scrapbook.services.ExportService;
 import fr.wseduc.scrapbook.services.ScrapbookMetricsRecorderFactory;
+import fr.wseduc.scrapbook.services.ScrapbookService;
 import fr.wseduc.scrapbook.services.impl.ExportServiceImpl;
 import fr.wseduc.scrapbook.services.impl.ScrapbookRepositoryEvents;
 import fr.wseduc.scrapbook.services.impl.ScrapbookServiceMongoImpl;
@@ -19,6 +20,11 @@ import org.entcore.common.http.filter.ShareAndOwner;
 import org.entcore.common.mongodb.MongoDbConf;
 import org.entcore.common.notification.TimelineHelper;
 import org.entcore.common.storage.StorageFactory;
+import org.entcore.broker.api.utils.AddressParameter;
+import org.entcore.broker.api.utils.BrokerProxyUtils;
+import fr.wseduc.scrapbook.listeners.ResourceBrokerListenerImpl;
+import org.entcore.common.share.ShareService;
+import org.entcore.common.share.impl.ShareBrokerListenerImpl;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -67,6 +73,11 @@ public class Scrapbook extends BaseServer {
 		setDefaultResourceFilter(new ShareAndOwner());
 
 		scrapbookPlugin.start();
+		// add broker listener for workspace resources
+        BrokerProxyUtils.addBrokerProxy(new ResourceBrokerListenerImpl(), vertx, new AddressParameter("application", "scrapbook"));
+        // add broker listener for share service
+        final ShareService shareService = scrapbookPlugin.createShareService(ScrapbookService.getGroupedActions(securedActions.values()));
+        BrokerProxyUtils.addBrokerProxy(new ShareBrokerListenerImpl(this.securedActions, shareService), vertx, new AddressParameter("application", "scrapbook"));
 	}
 
 	@Override

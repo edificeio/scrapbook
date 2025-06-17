@@ -3,6 +3,7 @@ package fr.wseduc.scrapbook.services;
 import fr.wseduc.scrapbook.explorer.ScrapbookExplorerPlugin;
 import fr.wseduc.scrapbook.to.*;
 import fr.wseduc.webutils.Either;
+import fr.wseduc.webutils.security.SecuredAction;
 import io.vertx.core.Future;
 import io.vertx.core.Handler;
 import io.vertx.core.http.HttpServerRequest;
@@ -10,13 +11,26 @@ import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import org.entcore.common.user.UserInfos;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 /**
  * Generic REST service for scrapbook backend handling.
  */
 public interface ScrapbookService {
+	static Map<String, List<String>> getGroupedActions(Collection<SecuredAction> actions) {
+		List<String> managerActions = new ArrayList<>();
+		if (actions != null) {
+			for (SecuredAction a : actions) {
+				if (a.getName() != null && "RESOURCE".equals(a.getType())
+						&& "scrapbook.manager".equals(a.getDisplayName())) {
+					managerActions.add(a.getName().replaceAll("\\.", "-"));
+				}
+			}
+		}
+		final Map<String, List<String>> groupedActions = new HashMap<>();
+		groupedActions.put("manager", managerActions);
+		return groupedActions;
+	}
 
 	ScrapbookExplorerPlugin getPlugin();
 
