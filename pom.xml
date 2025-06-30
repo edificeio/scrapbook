@@ -29,7 +29,7 @@
     </repositories>
 
     <properties>
-        <entCoreVersion>6.5-develop-community-SNAPSHOT</entCoreVersion>
+        <entCoreVersion>6.6-develop-community-SNAPSHOT</entCoreVersion>
         <explorer.version>2.2-develop-pedago-SNAPSHOT</explorer.version>
         <mongo.version>4.8.1</mongo.version>
         <mongodb-helper.version>3.0-develop-pedago-SNAPSHOT</mongodb-helper.version>
