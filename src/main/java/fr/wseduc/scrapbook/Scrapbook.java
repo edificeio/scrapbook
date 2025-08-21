@@ -19,12 +19,14 @@ import org.entcore.common.http.BaseServer;
 import org.entcore.common.http.filter.ShareAndOwner;
 import org.entcore.common.mongodb.MongoDbConf;
 import org.entcore.common.notification.TimelineHelper;
+import org.entcore.common.resources.ResourceBrokerRepositoryEvents;
 import org.entcore.common.storage.StorageFactory;
 import org.entcore.broker.api.utils.AddressParameter;
 import org.entcore.broker.api.utils.BrokerProxyUtils;
 import fr.wseduc.scrapbook.listeners.ResourceBrokerListenerImpl;
 import org.entcore.common.share.ShareService;
 import org.entcore.common.share.impl.ShareBrokerListenerImpl;
+import org.entcore.common.user.RepositoryEvents;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -53,7 +55,10 @@ public class Scrapbook extends BaseServer {
 		final IExplorerPluginClient mainClient = IExplorerPluginClient.withBus(vertx, APPLICATION, SCRAPBOOK_TYPE);
 		final Map<String, IExplorerPluginClient> pluginClientPerCollection = new HashMap<>();
 		pluginClientPerCollection.put(SCRAPBOOK_COLLECTION, mainClient);
-		setRepositoryEvents(new ExplorerRepositoryEvents(scrapbookRepositoryEvents, pluginClientPerCollection, mainClient));
+		final RepositoryEvents explorerRepository = new ExplorerRepositoryEvents(scrapbookRepositoryEvents, pluginClientPerCollection, mainClient);
+		final RepositoryEvents resourceRepository = new ResourceBrokerRepositoryEvents(explorerRepository, vertx, APPLICATION, SCRAPBOOK_TYPE);
+		setRepositoryEvents(resourceRepository);
+
 
 		scrapbookPlugin = ScrapbookExplorerPlugin.create(securedActions);
 		final PagesExplorerPlugin pagesExplorerPlugin = scrapbookPlugin.pagesPlugin();

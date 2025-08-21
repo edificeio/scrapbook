@@ -7,6 +7,10 @@ import io.vertx.core.Future;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.mongo.MongoClient;
+import org.entcore.broker.api.dto.resources.ResourcesDeletedDTO;
+import org.entcore.broker.api.publisher.BrokerPublisherFactory;
+import org.entcore.broker.api.utils.AddressParameter;
+import org.entcore.broker.proxy.ResourceBrokerPublisher;
 import org.entcore.common.explorer.ExplorerMessage;
 import org.entcore.common.explorer.ExplorerPluginFactory;
 import org.entcore.common.explorer.IExplorerPlugin;
@@ -27,6 +31,7 @@ public class ScrapbookExplorerPlugin extends ExplorerPluginResourceMongo {
     private final PagesExplorerPlugin pagesPlugin;
     private final Map<String, SecuredAction> securedActions;
     private ShareService shareService;
+    private final ResourceBrokerPublisher resourcePublisher;
 
     public static ScrapbookExplorerPlugin create(Map<String, SecuredAction> securedActions) throws Exception {
         final IExplorerPlugin plugin = ExplorerPluginFactory.createMongoPlugin((params)->{
@@ -41,6 +46,12 @@ public class ScrapbookExplorerPlugin extends ExplorerPluginResourceMongo {
         this.folderPlugin = new ScrapbookFolderExplorerPlugin(this);
         this.pagesPlugin = new PagesExplorerPlugin(this);
         this.securedActions = securedActions;
+        // Initialize resource publisher for deletion notifications
+        this.resourcePublisher = BrokerPublisherFactory.create(
+                ResourceBrokerPublisher.class,
+                communication.vertx(),
+                new AddressParameter("application", Scrapbook.APPLICATION)
+        );
     }
     public PagesExplorerPlugin pagesPlugin(){ return pagesPlugin; }
 
@@ -129,5 +140,14 @@ public class ScrapbookExplorerPlugin extends ExplorerPluginResourceMongo {
     @Override
     protected List<ExplorerSubResource> getSubResourcesPlugin() {
         return Collections.singletonList(pagesPlugin);
+    }
+
+    @Override
+    protected Future<List<Boolean>> doDelete(UserInfos user, List<String> ids) {
+        return super.doDelete(user, ids).onSuccess(result -> {
+            // Notify resource deletion via broker and dont wait for completion
+            final ResourcesDeletedDTO notification = new ResourcesDeletedDTO(ids, Scrapbook.SCRAPBOOK_TYPE);
+            resourcePublisher.notifyResourcesDeleted(notification);
+        });
     }
 }
