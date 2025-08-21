@@ -28,6 +28,10 @@ import io.vertx.core.logging.Logger;
 import io.vertx.core.logging.LoggerFactory;
 import org.apache.commons.lang3.StringUtils;
 import org.bson.conversions.Bson;
+import org.entcore.broker.api.dto.resources.ResourcesDeletedDTO;
+import org.entcore.broker.api.publisher.BrokerPublisherFactory;
+import org.entcore.broker.api.utils.AddressParameter;
+import org.entcore.broker.proxy.ResourceBrokerPublisher;
 import org.entcore.common.explorer.ExplorerMessage;
 import org.entcore.common.explorer.IdAndVersion;
 import org.entcore.common.explorer.IngestJobState;
@@ -71,6 +75,7 @@ public class ScrapbookServiceMongoImpl extends MongoDbCrudService implements Scr
 	private final TimelineHelper notificationHelper;
 	private  final ScrapbookExplorerPlugin scrapbookPlugin;
 	private final PagesExplorerPlugin pagesExplorerPlugin;
+	private final ResourceBrokerPublisher resourcePublisher;
 	List<String> FIELDS = Arrays.asList("owner", "title", "name", "subTitle", "created", "modified", "trashed", "shared", "_id", "icon", "coverColor");
 	List<String> REQUIREDFIELDS = Arrays.asList("title");
 
@@ -85,6 +90,12 @@ public class ScrapbookServiceMongoImpl extends MongoDbCrudService implements Scr
 		this.notificationHelper = notification;
 		this.scrapbookPlugin = scrapbookPlugin;
 		this.pagesExplorerPlugin = pagesExplorerPlugin;
+		// Initialize resource publisher for deletion notifications
+		this.resourcePublisher = BrokerPublisherFactory.create(
+				ResourceBrokerPublisher.class,
+				vertx,
+				new AddressParameter("application", Scrapbook.APPLICATION)
+		);
 	}
 
 	@Override
@@ -196,6 +207,10 @@ public class ScrapbookServiceMongoImpl extends MongoDbCrudService implements Scr
 		mongo.delete(SCRAPBOOK_PAGE_COLLECTION, new JsonObject().put("scrapbook.$id", id), event -> {
 			final JsonObject body = event.body();
 			if(MongoDb.isOk(body)) {
+				// Notify resource deletion via broker and don't wait for completion
+				final ResourcesDeletedDTO notification = ResourcesDeletedDTO.forSingleResource(id, Scrapbook.SCRAPBOOK_TYPE);
+				resourcePublisher.notifyResourcesDeleted(notification);
+				// Notify EUR for resource deletion via broker and wait for completion
 				scrapbookPlugin.notifyDeleteById(user, new IdAndVersion(id, now)).onComplete(e-> {
 					if (e.failed()) {
 						logger.error("Failed to notify delete scrapbook: ", e.cause());
