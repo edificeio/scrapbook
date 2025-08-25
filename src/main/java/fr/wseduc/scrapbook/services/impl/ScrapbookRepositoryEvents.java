@@ -24,7 +24,7 @@ import static fr.wseduc.mongodb.MongoDb.toErrorStr;
 public class ScrapbookRepositoryEvents extends MongoDbRepositoryEvents {
 
     public ScrapbookRepositoryEvents(Vertx vertx) {
-        super(vertx);
+        super(vertx, "fr-wseduc-scrapbook-controllers-ScrapbookController|deleteScrapbook", null, null);
     }
 
   @Override
