@@ -11,7 +11,7 @@
   </parent>
   <groupId>fr.wseduc</groupId>
   <artifactId>scrap-book</artifactId>
-  <version>5-0-java-SNAPSHOT</version>
+  <version>5-0-SNAPSHOT</version>
   <scm>
     <connection>scm:git:https://github.com/edificeio/scrapbook.git</connection>
     <developerConnection>scm:git:https://github.com/edificeio/scrapbook.git</developerConnection>
