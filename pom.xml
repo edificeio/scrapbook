@@ -25,8 +25,8 @@
     </repository>
   </repositories>
   <properties>
-    <entCoreVersion>6.17-SNAPSHOT</entCoreVersion>
-    <explorer.version>2.6-SNAPSHOT</explorer.version>
+    <entCoreVersion>6.17-develop-pedago-SNAPSHOT</entCoreVersion>
+    <explorer.version>2.6-develop-pedago-SNAPSHOT</explorer.version>
     <mongo.version>4.8.1</mongo.version>
     <modMongoVersion>4.2-develop-pedago-SNAPSHOT</modMongoVersion>
     <modJsonSchemaValidatorVersion>2.2-SNAPSHOT</modJsonSchemaValidatorVersion>
