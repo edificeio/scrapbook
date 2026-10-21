@@ -468,9 +468,9 @@ scrapbook.Scrapbook.prototype._doKeepAlive = function(pageId, onKeepAliveInterru
 scrapbook.Scrapbook.prototype.startPageModification = function(pageIndex: number, onLockLost: (reloadPage:boolean) => void, force=false) {
     const myPage = this.getPage(pageIndex);
     let promiseModification;
-    const pageId = myPage.id;
     if(myPage) {
-        const pageVersion = myPage.version;
+        const pageId = myPage.id;
+        const pageVersion: number = typeof(myPage.version) === 'number' ? myPage.version : 0;
         promiseModification = new Promise<void>((resolve, reject) => {
             this.http.post(`/scrapbook/${this._id}/pages/${pageId}/start-modification?tabid=${TAB_ID}&force=${force}`, pageVersion)
             .then(response => {
