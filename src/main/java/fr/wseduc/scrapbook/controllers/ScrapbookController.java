@@ -19,6 +19,7 @@ import fr.wseduc.webutils.I18n;
 import fr.wseduc.webutils.http.Renders;
 import fr.wseduc.webutils.request.RequestUtils;
 import io.netty.handler.codec.http.HttpResponseStatus;
+import io.vertx.core.Future;
 import io.vertx.core.Handler;
 import io.vertx.core.Vertx;
 import io.vertx.core.http.HttpServerRequest;
@@ -646,9 +647,9 @@ public class ScrapbookController extends MongoDbControllerHelper {
 	@Post("/:id/pages/:scrapbookPageId/start-modification")
 	@SecuredAction(value = contrib_ressource, type = ActionType.RESOURCE)
 	public void startPageModification(HttpServerRequest request) {
-		all(
+		Future.all(
 			UserUtils.getAuthenticatedUserInfos(eb, request),
-			RequestUtils.bodyToClass(request, Long.class)
+			RequestUtils.bodyToClass(request, Long.class, () -> 0L)
 		)
 		.onSuccess(userInfosAndBody -> {
 			final UserInfos userInfos = userInfosAndBody.resultAt(0);
