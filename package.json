@@ -1,14 +1,14 @@
 {
   "name": "scrapbook",
-  "version": "4.5.14",
+  "version": "4.5.14-develop.0",
   "description": "This application allows users to create websites.",
   "main": "gulpfile.js",
   "dependencies": {
     "@types/core-js": "0.9.42",
     "awesome-typescript-loader": "3.2.1",
     "core-js": "2.4.1",
-    "entcore": "4.8.23",
-    "entcore-toolkit": "2.0.0",
+    "entcore": "dev",
+    "entcore-toolkit": "dev",
     "gulp": "4.0.2",
     "gulp-clean": "0.4.0",
     "merge2": "1.1.0",
